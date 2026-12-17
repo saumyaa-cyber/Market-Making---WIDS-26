@@ -21,7 +21,10 @@ def total_cost(trades):
     Hint: loop over the list and unpack each tuple:  for price, qty in trades:
     """
     # TODO
-    raise NotImplementedError("warm-up: write total_cost")
+    total=0
+    for x in trades:
+        total = total+ x[0]*x[1]
+    print(total)
 
 
 def count_sides(orders):
@@ -34,7 +37,16 @@ def count_sides(orders):
              count_sides([]) -> {"buy": 0, "sell": 0}
     """
     # TODO
-    raise NotImplementedError("warm-up: write count_sides")
+    buy=0
+    sell=0
+    for x in orders:
+        if x[side]=="buy":
+            buy = buy + x[qty]
+        else :
+            sell = sell + x[qty]
+    ordercount ={"buy":buy,"sell":sell}
+    print(ordercount)
+
 
 
 def best_quotes(bids, asks):
@@ -46,7 +58,21 @@ def best_quotes(bids, asks):
              best_quotes([], [101]) -> (None, 101)
     """
     # TODO
-    raise NotImplementedError("warm-up: write best_quotes")
+    if len(bids)==0:
+        maxbid ="None"
+    else:
+        for x in bids:
+            maxbid = max(bids)
+
+    if len(asks)==0:
+        minask ="None"
+    else:
+        for x in asks:
+            minask = min(asks)
+    best_quotes=[maxbid,minask]
+    print(best_quotes)
+
+
 
 
 def clean_prices(raw):
