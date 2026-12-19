@@ -100,7 +100,7 @@ def returns(prices):
     Hint: prices[1:] and prices[:-1] are the array shifted by one.
     """
     # TODO
-    raise NotImplementedError("warm-up: write returns")
+    return (prices[1:] - prices[:-1]) / prices[:-1]
 
 
 def moving_average(prices, window):
@@ -111,7 +111,12 @@ def moving_average(prices, window):
     Hint: np.cumsum helps, or look up np.convolve. A loop is fine here if you're stuck.
     """
     # TODO
-    raise NotImplementedError("warm-up: write moving_average")
+    a = np.array(prices)
+    for(int i=0;i<window;i++){
+        k[i]=1
+    }
+    kernel = np.array(k)
+    return np.convolve(a,kernel, mode="valid")/window
 
 
 def big_moves(prices, threshold):
@@ -122,8 +127,7 @@ def big_moves(prices, threshold):
     Hint: np.diff, np.abs, then a boolean mask with np.where. Mind the off-by-one!
     """
     # TODO
-    raise NotImplementedError("warm-up: write big_moves")
-
+    
 
 def normalize(x):
     """Subtract the mean and divide by the standard deviation (use np.std).
