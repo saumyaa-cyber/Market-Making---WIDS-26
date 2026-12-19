@@ -153,4 +153,13 @@ def max_drawdown(pnl):
     Hint: np.maximum.accumulate(pnl) gives the highest value seen so far at each step.
     """
     # TODO
-    
+    a=np.maximum.accumulate(pnl)-pnl
+    bool isfall =0
+    for x in a:
+        if x<0:
+            isfall =1
+            break
+    if isfall ==0:
+        return 0
+    else :
+        return (-1)*np.min(a)
