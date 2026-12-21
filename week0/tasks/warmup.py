@@ -24,7 +24,7 @@ def total_cost(trades):
     total=0
     for x in trades:
         total = total+ x[0]*x[1]
-    print(total)
+    return total
 
 
 def count_sides(orders):
@@ -40,12 +40,12 @@ def count_sides(orders):
     buy=0
     sell=0
     for x in orders:
-        if x[side]=="buy":
-            buy = buy + x[qty]
+        if x["side"]=="buy":
+            buy = buy + x["qty"]
         else :
-            sell = sell + x[qty]
+            sell = sell + x["qty"]
     ordercount ={"buy":buy,"sell":sell}
-    print(ordercount)
+    return ordercount
 
 
 
@@ -59,18 +59,18 @@ def best_quotes(bids, asks):
     """
     # TODO
     if len(bids)==0:
-        maxbid ="None"
+        maxbid =None
     else:
         for x in bids:
             maxbid = max(bids)
 
     if len(asks)==0:
-        minask ="None"
+        minask =None
     else:
         for x in asks:
             minask = min(asks)
-    best_quotes=[maxbid,minask]
-    print(best_quotes)
+    bestquotes=(maxbid,minask)
+    return bestquotes
 
 
 
@@ -120,7 +120,7 @@ def moving_average(prices, window):
     k=[]
     a = np.array(prices)
     for i in range(window):
-        k[i]=1
+        k.append(1)
     kernel = np.array(k)
     return np.convolve(a,kernel, mode="valid")/window
 
@@ -162,10 +162,10 @@ def max_drawdown(pnl):
     a=np.maximum.accumulate(pnl)-pnl
     isfall =False
     for x in a:
-        if x<0:
+        if x>0:
             isfall =True
             break
     if isfall ==False:
         return 0
     else :
-        return (-1)*np.min(a)
+        return np.max(a)
