@@ -84,7 +84,13 @@ def clean_prices(raw):
     Hint: float("N/A") raises a ValueError. Look up try / except.
     """
     # TODO
-    raise NotImplementedError("warm-up: write clean_prices")
+    result = []
+    for item in raw:
+        try:
+            result.append(float(item))
+        except ValueError:
+            pass
+    return result
 
 
 # ====================== Part B: NumPy (no loops!) ======================
