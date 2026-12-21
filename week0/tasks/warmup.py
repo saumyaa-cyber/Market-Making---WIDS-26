@@ -160,12 +160,12 @@ def max_drawdown(pnl):
     """
     # TODO
     a=np.maximum.accumulate(pnl)-pnl
-    bool isfall =0
+    isfall =False
     for x in a:
         if x<0:
-            isfall =1
+            isfall =True
             break
-    if isfall ==0:
+    if isfall ==False:
         return 0
     else :
         return (-1)*np.min(a)
