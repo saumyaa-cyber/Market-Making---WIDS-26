@@ -117,10 +117,10 @@ def moving_average(prices, window):
     Hint: np.cumsum helps, or look up np.convolve. A loop is fine here if you're stuck.
     """
     # TODO
+    k=[]
     a = np.array(prices)
-    for(int i=0;i<window;i++){
+    for i in range(window):
         k[i]=1
-    }
     kernel = np.array(k)
     return np.convolve(a,kernel, mode="valid")/window
 
